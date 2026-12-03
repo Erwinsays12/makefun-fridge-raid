@@ -25,5 +25,13 @@ Protein: about 28 g per serving — eggs 12 g, cheddar 8 g, bread 8 g.
 Tip: add frozen spinach or a sliced tomato if your fridge has one.
 `;
 
+// Self-check gate: the entry must be non-empty and fit the 1–1000 byte limit.
+// Throws before writing anything, so a bad build fails loudly instead of
+// producing an invalid output file.
+const byteLength = Buffer.byteLength(ENTRY, "utf8");
+if (byteLength < 1 || byteLength > 1000) {
+  throw new Error(`entry length ${byteLength} bytes is outside the 1-1000 byte limit`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", ENTRY, "utf8");
